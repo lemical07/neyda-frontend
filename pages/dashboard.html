@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio — NEYDA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+  <link rel="stylesheet" href="/assets/css/variables.css" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <style>
+    .barra-carga-lista { display: flex; flex-direction: column; gap: .75rem; }
+    .barra-carga-item { display: flex; flex-direction: column; gap: .25rem; }
+    .barra-carga-cabeza { display: flex; justify-content: space-between; font-size: .92rem; }
+    .barra-carga-fondo { height: 10px; border-radius: 999px; background: #e2efef; overflow: hidden; }
+    .barra-carga-relleno { height: 100%; background: var(--color-primario); border-radius: 999px; transition: width .3s ease; }
+    .panel-inferior { display: grid; grid-template-columns: 1.55fr 1fr; gap: 1.25rem; margin-top: 1.25rem; align-items: start; }
+    .pila-lateral { display: flex; flex-direction: column; gap: 1.1rem; }
+    @media (max-width: 980px) { .panel-inferior { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="estructura">
+    <aside class="menu-lateral" id="menu-lateral"></aside>
+    <div class="zona-principal">
+      <header class="barra-superior" id="barra-superior"></header>
+      <main class="contenido" id="contenido">
+        <section class="banner">
+          <img id="banner-imagen" src="/assets/img/equipo-sanitario.png" alt="Equipo de profesionales sanitarios de la clínica" />
+          <div class="banner-texto">
+            <h1 id="saludo-titulo">Resumen diario</h1>
+            <p id="saludo-subtitulo">Consulte el estado real de las citas y atenciones de la clínica.</p>
+          </div>
+        </section>
+
+        <div id="aviso-acceso" aria-live="polite"></div>
+
+        <div class="cabecera-pagina">
+          <div>
+            <h2 id="fecha-resumen" style="text-transform: capitalize; margin-bottom: .15rem">Hoy</h2>
+            <p id="alcance-resumen">Datos actualizados desde la base de datos.</p>
+          </div>
+          <div class="acciones" style="align-items: center">
+            <label for="selector-fecha" class="solo-lectores">Elegir fecha</label>
+            <input type="date" id="selector-fecha" style="width: auto" />
+            <div class="acciones" id="acciones-rapidas"></div>
+          </div>
+        </div>
+
+        <div id="mensaje" aria-live="polite"></div>
+
+        <section class="cuadricula cuadricula-4" id="tarjetas-metricas" aria-label="Resumen de números del día"></section>
+
+        <div class="panel-inferior">
+          <section class="tarjeta">
+            <div class="cabecera-pagina" style="margin-bottom: .85rem">
+              <div>
+                <h2 style="margin-bottom: .1rem">Agenda del día</h2>
+                <p style="font-size: .88rem" id="subtitulo-agenda-dia">Citas activas ordenadas por hora.</p>
+              </div>
+              <a class="boton boton-secundario boton-pequeno" href="/pages/citas/agenda.html">Ver agenda completa</a>
+            </div>
+            <div class="tabla-contenedor" style="box-shadow: none">
+              <table style="min-width: 520px">
+                <thead>
+                  <tr>
+                    <th>Hora</th>
+                    <th>Paciente</th>
+                    <th id="col-medico-th">Médico</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-agenda-dia"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <div class="pila-lateral">
+            <section class="tarjeta oculto" id="tarjeta-medicos">
+              <h2>Citas por médico hoy</h2>
+              <div class="barra-carga-lista" id="lista-medicos"></div>
+            </section>
+
+            <section class="tarjeta tarjeta-imagen">
+              <img src="/assets/img/laboratorio-clinico.png" alt="Laboratorio clínico con microscopio y tubos de ensayo" loading="lazy" />
+              <div class="cuerpo">
+                <h3>Apoyo diagnóstico y seguimiento</h3>
+                <p style="color: var(--color-texto-suave); font-size: .92rem; margin-bottom: .65rem">
+                  Recuerde registrar el diagnóstico, tratamiento y medicamentos recetados al finalizar cada consulta para mantener completo el expediente del paciente.
+                </p>
+                <a class="boton boton-secundario boton-pequeno" href="/pages/historial/paciente.html">Consultar expedientes</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/pages/dashboard.js"></script>
+</body>
+</html>
