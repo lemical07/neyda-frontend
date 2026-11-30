@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEYDA — Iniciar sesión</title>
+  <meta name="description" content="NEYDA, sistema de gestión clínica: pacientes, citas, historial y resumen diario." />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+  <link rel="stylesheet" href="/assets/css/variables.css" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <style>
+    .acceso { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 100vh; }
+    .acceso-imagen { position: relative; background: var(--color-primario-oscuro); overflow: hidden; }
+    .acceso-imagen img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .acceso-imagen::after { content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(8,60,56,0) 45%, rgba(8,60,56,0.85) 100%); }
+    .acceso-lema { position: absolute; z-index: 1; left: 2rem; right: 2rem; bottom: 2rem; color: #fff; }
+    .acceso-lema h2 { color: #fff; font-size: 1.5rem; }
+    .acceso-lema p { margin: 0; opacity: 0.92; }
+    .acceso-formulario { display: flex; align-items: center; justify-content: center; padding: 2rem 1.25rem; }
+    .acceso-caja { width: 100%; max-width: 410px; }
+    .acceso-marca { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.6rem; }
+    .acceso-marca img { width: 52px; height: 52px; }
+    .acceso-marca strong { font-size: 1.8rem; letter-spacing: 0.14em; color: var(--color-primario-oscuro); display: block; line-height: 1; }
+    .acceso-marca span { color: var(--color-texto-suave); font-size: 0.85rem; }
+    .acceso-caja .campo { margin-bottom: 1rem; }
+    .acceso-pie { margin-top: 1.4rem; font-size: 0.82rem; color: var(--color-texto-suave); }
+    .ver-clave { display: flex; align-items: center; gap: 0.45rem; font-size: 0.9rem; margin-bottom: 1.1rem; }
+    .ver-clave input { width: auto; }
+    @media (max-width: 860px) {
+      .acceso { grid-template-columns: 1fr; }
+      .acceso-imagen { min-height: 230px; max-height: 260px; }
+      .acceso-imagen img { object-position: center 18%; }
+      .acceso-lema { bottom: 1rem; left: 1.25rem; }
+      .acceso-lema h2 { font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="acceso">
+    <section class="acceso-imagen" aria-hidden="false">
+      <img src="/assets/img/enfermera-portapapeles.png" alt="Enfermera sonriente con un portapapeles en la clínica" />
+      <div class="acceso-lema">
+        <h2>Pacientes, citas y consultas en un solo lugar</h2>
+        <p>Menos papel, más tiempo para cuidar de las personas.</p>
+      </div>
+    </section>
+
+    <section class="acceso-formulario">
+      <div class="acceso-caja">
+        <div class="acceso-marca">
+          <img src="/assets/img/logo.svg" alt="" />
+          <div><strong>NEYDA</strong><span>Sistema de gestión clínica</span></div>
+        </div>
+
+        <h1>Bienvenido(a)</h1>
+        <p style="color: var(--color-texto-suave)">Ingrese con su correo y su contraseña.</p>
+
+        <div id="mensaje" aria-live="assertive"></div>
+
+        <form id="formulario-login" novalidate>
+          <div class="campo">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" autocomplete="username" required placeholder="nombre@clinica.com" />
+          </div>
+          <div class="campo">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required />
+          </div>
+          <label class="ver-clave"><input type="checkbox" id="ver-clave" /> Mostrar contraseña</label>
+          <button type="submit" class="boton boton-bloque" id="boton-ingresar">Ingresar</button>
+        </form>
+
+        <p class="acceso-pie">Si olvidó su contraseña, pídasela a la enfermera administradora de la clínica.</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/assets/js/pages/login.js"></script>
+</body>
+</html>

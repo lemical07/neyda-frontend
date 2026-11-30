@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrar consulta — NEYDA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+  <link rel="stylesheet" href="/assets/css/variables.css" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <div class="estructura">
+    <aside class="menu-lateral" id="menu-lateral"></aside>
+    <div class="zona-principal">
+      <header class="barra-superior" id="barra-superior"></header>
+      <main class="contenido" id="contenido">
+        <section class="banner">
+          <img src="/assets/img/doctor-estetoscopio.png" alt="Médico con bata blanca y estetoscopio en consultorio" loading="lazy" />
+          <div class="banner-texto">
+            <h1>Registrar consulta médica</h1>
+            <p>Anote el diagnóstico, el tratamiento y los medicamentos recetados. Si viene de una cita, se marcará como completada automáticamente.</p>
+          </div>
+        </section>
+
+        <div class="cabecera-pagina">
+          <div>
+            <h2>Datos de la consulta</h2>
+            <p>Los campos marcados con * son obligatorios.</p>
+          </div>
+          <a class="boton boton-secundario" id="enlace-volver" href="/pages/citas/agenda.html">← Volver</a>
+        </div>
+
+        <div id="mensaje" aria-live="assertive"></div>
+
+        <form class="tarjeta" id="formulario-consulta" novalidate>
+          <div class="cuadricula-form">
+            <div class="campo completo">
+              <label for="buscar-paciente">Paciente <span class="obligatorio">*</span></label>
+              <input type="search" id="buscar-paciente" placeholder="Escriba nombre, DPI o teléfono para buscar" autocomplete="off" />
+              <input type="hidden" id="paciente_id" />
+              <input type="hidden" id="cita_id" />
+              <div id="paciente-elegido" class="aviso aviso-info oculto" style="margin:.4rem 0 0"></div>
+              <ul class="lista-sugerencias oculto" id="sugerencias"></ul>
+            </div>
+
+            <div class="campo">
+              <label for="fecha">Fecha de la consulta <span class="obligatorio">*</span></label>
+              <input type="date" id="fecha" required />
+            </div>
+
+            <div class="campo completo">
+              <label for="diagnostico">Diagnóstico <span class="obligatorio">*</span></label>
+              <textarea id="diagnostico" rows="3" maxlength="5000" required placeholder="Describa el diagnóstico clínico del paciente"></textarea>
+            </div>
+
+            <div class="campo completo">
+              <label for="tratamiento">Tratamiento e indicaciones</label>
+              <textarea id="tratamiento" rows="3" maxlength="5000" placeholder="Reposo, dieta, cuidados en casa, exámenes recomendados…"></textarea>
+            </div>
+
+            <div class="campo completo">
+              <label for="notas">Notas adicionales</label>
+              <textarea id="notas" rows="2" maxlength="5000" placeholder="Seguimiento sugerido, alergias observadas u otras observaciones"></textarea>
+            </div>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--color-borde);margin:1.5rem 0 1.1rem" />
+
+          <div class="cabecera-pagina" style="margin-bottom:.75rem">
+            <div>
+              <h3>Medicamentos recetados</h3>
+              <p style="font-size:.88rem">Puede agregar uno o varios medicamentos para esta consulta.</p>
+            </div>
+            <button type="button" class="boton boton-secundario" id="boton-agregar-med">+ Agregar medicamento</button>
+          </div>
+
+          <div id="contenedor-medicamentos"></div>
+
+          <div class="acciones" style="margin-top:1.4rem">
+            <button type="submit" class="boton" id="boton-guardar">Guardar consulta</button>
+            <a class="boton boton-secundario" id="boton-cancelar" href="/pages/citas/agenda.html">Cancelar</a>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/pages/consulta-nueva.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pacientes — NEYDA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+  <link rel="stylesheet" href="/assets/css/variables.css" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <div class="estructura">
+    <aside class="menu-lateral" id="menu-lateral"></aside>
+    <div class="zona-principal">
+      <header class="barra-superior" id="barra-superior"></header>
+      <main class="contenido" id="contenido">
+        <section class="banner">
+          <img src="/assets/img/atencion-paciente.png" alt="Médica atendiendo a una paciente en el consultorio" loading="lazy" />
+          <div class="banner-texto">
+            <h1>Pacientes</h1>
+            <p>Busque a una persona por su nombre, DPI o teléfono, y revise su ficha o su historial.</p>
+          </div>
+        </section>
+
+        <div class="barra-filtros">
+          <div class="campo campo-busqueda">
+            <label for="busqueda">Buscar paciente</label>
+            <input type="search" id="busqueda" placeholder="Nombre, DPI o teléfono" autocomplete="off" />
+          </div>
+          <div class="campo">
+            <label for="filtro-estado">Mostrar</label>
+            <select id="filtro-estado">
+              <option value="1">Pacientes activos</option>
+              <option value="0">Pacientes desactivados</option>
+              <option value="todos">Todos</option>
+            </select>
+          </div>
+          <a class="boton oculto" id="boton-nuevo" href="/pages/pacientes/nuevo.html">+ Nuevo paciente</a>
+        </div>
+
+        <div id="mensaje" aria-live="polite"></div>
+
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>Paciente</th>
+                <th>DPI</th>
+                <th>Edad / sexo</th>
+                <th>Teléfono</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-pacientes"></tbody>
+          </table>
+        </div>
+        <div class="paginacion">
+          <span id="resumen-pagina"></span>
+          <div class="acciones">
+            <button type="button" class="boton boton-secundario boton-pequeno" id="pagina-anterior">← Anterior</button>
+            <button type="button" class="boton boton-secundario boton-pequeno" id="pagina-siguiente">Siguiente →</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/pages/pacientes-lista.js"></script>
+</body>
+</html>

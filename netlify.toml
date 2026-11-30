@@ -1,0 +1,23 @@
+[build]
+  publish = "."
+
+# Cabeceras de seguridad básicas para el sitio estático
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Las imágenes y estilos pueden guardarse en caché del navegador
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Página principal: el inicio de sesión
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200

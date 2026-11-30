@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historial clínico — NEYDA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+  <link rel="stylesheet" href="/assets/css/variables.css" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <style>
+    .historial-layout { display: grid; grid-template-columns: 1fr 310px; gap: 1.25rem; align-items: start; }
+    .tarjeta-anatomia img { width: 100%; border-radius: var(--radio-pequeno); object-fit: cover; margin-bottom: .75rem; }
+    .medicamento-item { display: flex; flex-wrap: wrap; gap: .35rem .9rem; padding: .5rem .7rem; background: #f3faf9; border-radius: var(--radio-pequeno); border: 1px solid var(--color-borde); font-size: .9rem; }
+    .lista-medicamentos { display: flex; flex-direction: column; gap: .45rem; margin-top: .5rem; }
+    @media (max-width: 960px) { .historial-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="estructura">
+    <aside class="menu-lateral" id="menu-lateral"></aside>
+    <div class="zona-principal">
+      <header class="barra-superior" id="barra-superior"></header>
+      <main class="contenido" id="contenido">
+        <section class="banner">
+          <img src="/assets/img/anatomia-humana.png" alt="Ilustración anatómica del cuerpo humano para referencia médica" loading="lazy" />
+          <div class="banner-texto">
+            <h1 id="titulo-historial">Historial clínico</h1>
+            <p id="subtitulo-historial">Consulte las atenciones médicas anteriores y los medicamentos recetados a cada paciente.</p>
+          </div>
+        </section>
+
+        <section class="tarjeta" id="buscador-paciente-card" style="margin-bottom: 1.25rem">
+          <div class="campo">
+            <label for="buscar-paciente">Buscar paciente para ver su historial</label>
+            <input type="search" id="buscar-paciente" placeholder="Escriba el nombre, DPI o teléfono del paciente…" autocomplete="off" />
+            <ul class="lista-sugerencias oculto" id="sugerencias"></ul>
+          </div>
+        </section>
+
+        <div id="mensaje" aria-live="polite"></div>
+
+        <div class="historial-layout oculto" id="contenedor-historial">
+          <div>
+            <div class="cabecera-pagina">
+              <div>
+                <h2 id="nombre-paciente">—</h2>
+                <p id="datos-paciente"></p>
+              </div>
+              <div class="acciones" id="acciones-historial"></div>
+            </div>
+            <ol class="linea-tiempo" id="lista-consultas"></ol>
+          </div>
+
+          <aside class="tarjeta tarjeta-anatomia">
+            <img src="/assets/img/anatomia-humana.png" alt="Ilustración anatómica médica de apoyo" loading="lazy" />
+            <h3>Expediente clínico</h3>
+            <p id="resumen-expediente" style="color:var(--color-texto-suave);font-size:.92rem"></p>
+            <p id="aviso-rol" class="aviso aviso-info oculto" style="margin-top:.75rem;margin-bottom:0;font-size:.86rem"></p>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/pages/historial-paciente.js"></script>
+</body>
+</html>

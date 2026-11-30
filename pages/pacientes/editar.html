@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editar paciente — NEYDA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+  <link rel="stylesheet" href="/assets/css/variables.css" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body data-modo="editar">
+  <div class="estructura">
+    <aside class="menu-lateral" id="menu-lateral"></aside>
+    <div class="zona-principal">
+      <header class="barra-superior" id="barra-superior"></header>
+      <main class="contenido" id="contenido">
+        <div class="cabecera-pagina">
+          <div>
+            <h1>Editar paciente</h1>
+            <p>Corrija los datos que sea necesario y guarde los cambios.</p>
+          </div>
+          <a class="boton boton-secundario" href="/pages/pacientes/lista.html">← Volver a la lista</a>
+        </div>
+        <div id="mensaje" aria-live="assertive"></div>
+        <form class="tarjeta" id="formulario-paciente" novalidate>
+          <div class="cuadricula-form">
+            <div class="campo completo">
+              <label for="nombre_completo">Nombre completo <span class="obligatorio">*</span></label>
+              <input type="text" id="nombre_completo" name="nombre_completo" maxlength="150" required />
+            </div>
+            <div class="campo">
+              <label for="dpi">DPI <span class="obligatorio">*</span></label>
+              <input type="text" id="dpi" name="dpi" inputmode="numeric" maxlength="17" placeholder="13 dígitos" required />
+              <span class="ayuda">Documento Personal de Identificación (13 números).</span>
+            </div>
+            <div class="campo">
+              <label for="fecha_nacimiento">Fecha de nacimiento <span class="obligatorio">*</span></label>
+              <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required />
+            </div>
+            <div class="campo">
+              <label for="sexo">Sexo <span class="obligatorio">*</span></label>
+              <select id="sexo" name="sexo" required>
+                <option value="">Seleccione…</option>
+                <option value="F">Femenino</option>
+                <option value="M">Masculino</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="telefono">Teléfono</label>
+              <input type="text" id="telefono" name="telefono" inputmode="tel" maxlength="20" placeholder="5555-1234" />
+            </div>
+            <div class="campo completo">
+              <label for="direccion">Dirección</label>
+              <textarea id="direccion" name="direccion" maxlength="500" rows="2"></textarea>
+            </div>
+            <div class="campo">
+              <label for="contacto_emergencia_nombre">Contacto de emergencia</label>
+              <input type="text" id="contacto_emergencia_nombre" name="contacto_emergencia_nombre" maxlength="100" />
+            </div>
+            <div class="campo">
+              <label for="contacto_emergencia_telefono">Teléfono del contacto</label>
+              <input type="text" id="contacto_emergencia_telefono" name="contacto_emergencia_telefono" inputmode="tel" maxlength="20" />
+            </div>
+          </div>
+          <div class="acciones" style="margin-top: 1.4rem">
+            <button type="submit" class="boton" id="boton-guardar">Guardar cambios</button>
+            <a class="boton boton-secundario" href="/pages/pacientes/lista.html">Cancelar</a>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/pages/pacientes-form.js"></script>
+</body>
+</html>

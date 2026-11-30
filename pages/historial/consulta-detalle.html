@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalle de consulta — NEYDA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+  <link rel="stylesheet" href="/assets/css/variables.css" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <div class="estructura">
+    <aside class="menu-lateral" id="menu-lateral"></aside>
+    <div class="zona-principal">
+      <header class="barra-superior" id="barra-superior"></header>
+      <main class="contenido" id="contenido">
+        <div class="cabecera-pagina">
+          <div>
+            <h1>Detalle de consulta</h1>
+            <p id="subtitulo-consulta"></p>
+          </div>
+          <div class="acciones">
+            <button type="button" class="boton boton-secundario no-imprimir" id="boton-imprimir">Imprimir receta</button>
+            <a class="boton boton-secundario no-imprimir" id="enlace-historial" href="/pages/historial/paciente.html">← Volver al historial</a>
+          </div>
+        </div>
+        <div id="mensaje" aria-live="polite"></div>
+        <div id="detalle-consulta"></div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/pages/consulta-detalle.js"></script>
+</body>
+</html>
