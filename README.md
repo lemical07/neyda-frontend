@@ -14,65 +14,65 @@ Interfaz web de **NEYDA — Sistema de Gestión Clínica (SGC)** para la enferme
 
 ---
 
-## Requisitos previos
+## Guía del desarrollador: cómo abrir y probar en local
 
-- Tener el backend (`neyda-backend`) corriendo en local (`http://localhost:3000`) o desplegado en Render.
-- Un servidor web estático local (por ejemplo, **Live Server** en VS Code, `npx serve` o Python).
+### 1. Levantar primero el backend (`neyda-backend`)
 
-> **Importante:** No abras `index.html` con doble clic (`file://`), porque los módulos ES (`type="module"`) y las rutas absolutas (`/assets/...`, `/pages/...`) requieren servirse desde un servidor HTTP.
+Antes de iniciar sesión en el frontend, el backend debe estar corriendo en `http://localhost:3000`:
+
+1. En la carpeta `neyda-backend`, asegúrate de haber ejecutado `npm install`, configurado `.env` (a partir de `.env.example`) e importado `database/schema.sql` y `database/seed.sql`.
+2. Ejecuta `npm run dev` en `neyda-backend`.
+3. Comprueba en tu navegador que **`http://localhost:3000/neyda/health`** responda:
+   ```json
+   { "ok": true, "servicio": "neyda-backend", "baseDatos": "conectada" }
+   ```
+
+> **Si ves *"No se pudo conectar con el servidor"*:** revisa que `npm run dev` esté corriendo en `neyda-backend` y que en `neyda-backend/.env` exista `FRONTEND_URL=http://127.0.0.1:5500,http://localhost:5500,https://neyda-clinic.app` (si acabas de editar `.env`, reinicia `npm run dev`).
+
+### 2. Abrir la página en local (sin `npm install`)
+
+> **Importante:** No abras `index.html` con doble clic (`file://`), porque los módulos ES (`type="module"`) y las rutas absolutas (`/assets/...`, `/pages/...`) requieren un servidor HTTP local.
+
+Elige cualquiera de estas opciones desde la carpeta raíz `neyda-frontend`:
+
+- **Opción A — VS Code (Go Live / Live Server):**
+  1. Abre la carpeta `neyda-frontend` en VS Code.
+  2. Abre `index.html` y haz clic en **Go Live** (o clic derecho → **Open with Live Server**).
+  3. Se abrirá en **`http://127.0.0.1:5500`**.
+- **Opción B — Con Node.js:**
+  ```bash
+  npx serve -l 5500 .
+  ```
+  Luego abre **`http://localhost:5500`**.
+- **Opción C — Con Python:**
+  ```bash
+  python -m http.server 5500
+  ```
+  Luego abre **`http://localhost:5500`**.
+
+### 3. Iniciar sesión para probar en local
+
+Usa cualquiera de las cuentas de demostración cargadas con `database/seed.sql`:
+
+| Perfil | Correo | Contraseña (solo desarrollo) |
+|---|---|---|
+| Enfermera (`admin`) | `enfermera@neyda.test` | `Neyda2026!` |
+| Médico 1 (`medico`) | `medico1@neyda.test` | `Neyda2026!` |
+| Médico 2 (`medico`) | `medico2@neyda.test` | `Neyda2026!` |
 
 ---
 
-## Configuración antes de levantar
+## Conexión con el backend (`assets/js/config.js`)
 
-### 1. Verificar la URL del backend (`assets/js/config.js`)
-
-Abre [`assets/js/config.js`](assets/js/config.js):
+En [`assets/js/config.js`](assets/js/config.js) se define automáticamente qué API usar:
 
 ```js
 const URL_API_PRODUCCION = 'https://neyda-backend.onrender.com/neyda';
 const URL_API_LOCAL = 'http://localhost:3000/neyda';
 ```
 
-- Cuando abres el frontend en `localhost` o `127.0.0.1`, usa automáticamente `URL_API_LOCAL` (`http://localhost:3000/neyda`).
-- Cuando se publica en Netlify, usa `URL_API_PRODUCCION`. **Cambia `URL_API_PRODUCCION`** por la URL real de tu servicio en Render si tiene otro nombre.
-
-### 2. Verificar CORS en el backend
-
-En el archivo `.env` de `neyda-backend`, asegúrate de que `FRONTEND_URL` incluya la dirección donde levantarás el frontend local (por ejemplo `http://localhost:5500` o `http://127.0.0.1:5500`):
-
-```env
-FRONTEND_URL=http://localhost:5500,http://127.0.0.1:5500
-```
-
----
-
-## Cómo levantar el frontend en local
-
-No requiere `npm install` ni proceso de build. Elige cualquiera de estas opciones desde la carpeta raíz `neyda-frontend`:
-
-### Opción A — Con Node.js (`npx serve`)
-
-```bash
-npx serve -l 5500 .
-```
-
-### Opción B — Con VS Code (Live Server)
-
-1. Abre la carpeta `neyda-frontend` en VS Code.
-2. Haz clic derecho en `index.html` → **Open with Live Server** (puerto `5500`).
-
-### Opción C — Con Python
-
-```bash
-python -m http.server 5500
-```
-
-Luego abre en tu navegador:
-
-```text
-http://localhost:5500
-```
+- En `localhost` o `127.0.0.1` usa `URL_API_LOCAL` (`http://localhost:3000/neyda`).
+- En producción (Netlify) usa `URL_API_PRODUCCION`. **Antes de desplegar**, reemplaza `URL_API_PRODUCCION` por la URL real de tu servicio en Render si es distinta (siempre terminando en `/neyda`).
 
 ---
 
@@ -104,10 +104,13 @@ neyda-frontend/
 
 ## Despliegue en Netlify
 
-1. Conecta este repositorio en Netlify apuntando a la rama de producción (`main`).
-2. **Build command:** dejar vacío (sitio estático).
-3. **Publish directory:** `.` (ya definido en [`netlify.toml`](netlify.toml)).
-4. Verifica que `URL_API_PRODUCCION` en [`assets/js/config.js`](assets/js/config.js) apunte a tu backend en Render y que `FRONTEND_URL` en Render tenga tu dominio de Netlify (`https://neyda-clinic.app`).
+1. Verifica en local que login, CRUD de pacientes, agenda de citas, consultas con medicamentos, dashboard y logout funcionan correctamente.
+2. Confirma que `URL_API_PRODUCCION` en [`assets/js/config.js`](assets/js/config.js) apunte a tu backend desplegado en Render.
+3. Integra `dev` en `main` y sube a GitHub (`git push origin dev` y `git push origin main`).
+4. En **Netlify**, conecta `lemical07/neyda-frontend` en la rama **`main`**:
+   - **Build command:** *(vacío)*
+   - **Publish directory:** `.` (configurado en [`netlify.toml`](netlify.toml))
+5. Asegúrate de que en Render la variable `FRONTEND_URL` contenga el dominio de Netlify (`https://neyda-clinic.app`).
 
 ---
 
