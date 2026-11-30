@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agendar cita — NEYDA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+  <link rel="stylesheet" href="/assets/css/variables.css" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body data-modo="nueva">
+  <div class="estructura">
+    <aside class="menu-lateral" id="menu-lateral"></aside>
+    <div class="zona-principal">
+      <header class="barra-superior" id="barra-superior"></header>
+      <main class="contenido" id="contenido">
+        <div class="cabecera-pagina">
+          <div>
+            <h1>Agendar cita</h1>
+            <p>Busque al paciente, elija médico, fecha y hora. Un médico no puede tener dos citas a la misma hora.</p>
+          </div>
+          <a class="boton boton-secundario" href="/pages/citas/agenda.html">← Volver a la agenda</a>
+        </div>
+        <div id="mensaje" aria-live="assertive"></div>
+        <form class="tarjeta" id="formulario-cita" novalidate>
+          <div class="cuadricula-form">
+            <div class="campo completo">
+              <label for="buscar-paciente">Paciente <span class="obligatorio">*</span></label>
+              <input type="search" id="buscar-paciente" placeholder="Escriba nombre, DPI o teléfono para buscar" autocomplete="off" />
+              <input type="hidden" id="paciente_id" />
+              <div id="paciente-elegido" class="aviso aviso-info oculto" style="margin:.4rem 0 0"></div>
+              <ul class="lista-sugerencias oculto" id="sugerencias"></ul>
+            </div>
+            <div class="campo">
+              <label for="medico_id">Médico <span class="obligatorio">*</span></label>
+              <select id="medico_id" required><option value="">Seleccione…</option></select>
+            </div>
+            <div class="campo">
+              <label for="fecha">Fecha <span class="obligatorio">*</span></label>
+              <input type="date" id="fecha" required />
+            </div>
+            <div class="campo">
+              <label for="hora">Hora <span class="obligatorio">*</span></label>
+              <input type="time" id="hora" step="900" required />
+            </div>
+            <div class="campo completo">
+              <label for="motivo">Motivo de la cita</label>
+              <textarea id="motivo" maxlength="1000" rows="2" placeholder="Ejemplo: control general, dolor de garganta…"></textarea>
+            </div>
+          </div>
+          <div class="acciones" style="margin-top: 1.4rem">
+            <button type="submit" class="boton" id="boton-guardar">Agendar cita</button>
+            <a class="boton boton-secundario" href="/pages/citas/agenda.html">Cancelar</a>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/pages/citas-form.js"></script>
+</body>
+</html>

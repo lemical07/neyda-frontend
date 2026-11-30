@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda de citas — NEYDA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+  <link rel="stylesheet" href="/assets/css/variables.css" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <div class="estructura">
+    <aside class="menu-lateral" id="menu-lateral"></aside>
+    <div class="zona-principal">
+      <header class="barra-superior" id="barra-superior"></header>
+      <main class="contenido" id="contenido">
+        <section class="banner">
+          <img src="/assets/img/consulta-medica.png" alt="Médico conversando con un paciente en su escritorio" loading="lazy" />
+          <div class="banner-texto">
+            <h1 id="titulo-agenda">Agenda de citas</h1>
+            <p id="subtitulo-agenda">Revise las citas del día, cámbielas de horario o cancélelas.</p>
+          </div>
+        </section>
+
+        <div class="barra-filtros">
+          <div class="campo">
+            <label for="filtro-fecha">Fecha</label>
+            <input type="date" id="filtro-fecha" />
+          </div>
+          <div class="campo">
+            <label for="filtro-estado">Estado</label>
+            <select id="filtro-estado">
+              <option value="">Todos</option>
+              <option value="pendiente">Pendientes</option>
+              <option value="completada">Completadas</option>
+              <option value="cancelada">Canceladas</option>
+            </select>
+          </div>
+          <div class="campo oculto" id="campo-medico">
+            <label for="filtro-medico">Médico</label>
+            <select id="filtro-medico"><option value="">Todos los médicos</option></select>
+          </div>
+          <div class="acciones">
+            <button type="button" class="boton boton-secundario" id="dia-anterior" aria-label="Día anterior">← Día anterior</button>
+            <button type="button" class="boton boton-secundario" id="boton-hoy">Hoy</button>
+            <button type="button" class="boton boton-secundario" id="dia-siguiente" aria-label="Día siguiente">Día siguiente →</button>
+          </div>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.92rem">
+            <input type="checkbox" id="todas-fechas" style="width:auto" /> Ver todas las fechas
+          </label>
+          <a class="boton oculto" id="boton-nueva-cita" href="/pages/citas/nueva.html">+ Agendar cita</a>
+        </div>
+
+        <p id="fecha-larga" style="font-weight:600;text-transform:capitalize"></p>
+        <div id="mensaje" aria-live="polite"></div>
+
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>Hora</th>
+                <th>Fecha</th>
+                <th>Paciente</th>
+                <th>Médico</th>
+                <th>Motivo</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-citas"></tbody>
+          </table>
+        </div>
+        <p id="resumen-citas" style="color:var(--color-texto-suave);margin-top:.7rem"></p>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/pages/citas-agenda.js"></script>
+</body>
+</html>
