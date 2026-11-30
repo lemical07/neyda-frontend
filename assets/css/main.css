@@ -1,0 +1,290 @@
+/* NEYDA — Estilos base y estructura general */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--color-secundario);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: 1.65rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+h3 {
+  font-size: 1.02rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ===== Estructura con menú lateral ===== */
+.estructura {
+  display: grid;
+  grid-template-columns: var(--ancho-menu) 1fr;
+  min-height: 100vh;
+}
+
+.menu-lateral {
+  background: linear-gradient(180deg, #0b4f4a 0%, #0f766e 100%);
+  color: #e6fffb;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 0.9rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.25rem 0.5rem 1.25rem;
+  text-decoration: none;
+  color: #fff;
+}
+
+.marca-logo {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+
+.marca-nombre {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.marca-detalle {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+.menu-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.menu-enlace {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--radio-pequeno);
+  color: #d1faf4;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.menu-enlace:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.menu-enlace.activo {
+  background: #fff;
+  color: var(--color-primario-oscuro);
+  font-weight: 700;
+}
+
+.menu-enlace svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.menu-pie {
+  margin-top: auto;
+  padding: 0.9rem 0.6rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.usuario-actual {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  margin-bottom: 0.7rem;
+}
+
+.usuario-actual strong {
+  color: #fff;
+}
+
+.usuario-rol {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.zona-principal {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.barra-superior {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+  background: var(--color-primario);
+  color: #fff;
+}
+
+.boton-menu {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  border-radius: var(--radio-pequeno);
+  padding: 0.35rem 0.7rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.contenido {
+  padding: 1.75rem clamp(1rem, 3vw, 2.25rem) 3rem;
+  width: 100%;
+  max-width: 1280px;
+}
+
+.cabecera-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.cabecera-pagina p {
+  color: var(--color-texto-suave);
+  margin: 0;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* ===== Cuadrículas ===== */
+.cuadricula {
+  display: grid;
+  gap: 1rem;
+}
+
+.cuadricula-4 {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.cuadricula-2 {
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+}
+
+.cuadricula-form {
+  display: grid;
+  gap: 1rem 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.cuadricula-form .completo {
+  grid-column: 1 / -1;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 900px) {
+  .estructura {
+    grid-template-columns: 1fr;
+  }
+
+  .barra-superior {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .menu-lateral {
+    position: fixed;
+    z-index: 40;
+    inset: 0 auto 0 0;
+    width: min(82vw, 290px);
+    transform: translateX(-105%);
+    transition: transform 0.2s ease;
+  }
+
+  .menu-lateral.abierto {
+    transform: translateX(0);
+    box-shadow: var(--sombra-fuerte);
+  }
+
+  .contenido {
+    padding-top: 1.25rem;
+  }
+}
+
+@media print {
+  .menu-lateral,
+  .barra-superior,
+  .acciones,
+  .no-imprimir {
+    display: none !important;
+  }
+
+  .estructura {
+    display: block;
+  }
+}

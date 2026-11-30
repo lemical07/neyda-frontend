@@ -1,0 +1,30 @@
+/* NEYDA — Variables de diseño (paleta clínica: teal + azul sobre fondos claros) */
+:root {
+  --color-primario: #0f766e;
+  --color-primario-oscuro: #115e59;
+  --color-primario-claro: #ccfbf1;
+  --color-secundario: #1d4ed8;
+  --color-secundario-claro: #dbeafe;
+
+  --color-fondo: #f1f7f7;
+  --color-superficie: #ffffff;
+  --color-borde: #d7e3e3;
+  --color-texto: #12302f;
+  --color-texto-suave: #4b6665;
+
+  --color-exito: #15803d;
+  --color-exito-claro: #dcfce7;
+  --color-alerta: #b45309;
+  --color-alerta-claro: #fef3c7;
+  --color-peligro: #b91c1c;
+  --color-peligro-claro: #fee2e2;
+
+  --fuente: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --radio: 12px;
+  --radio-pequeno: 8px;
+  --sombra: 0 1px 3px rgba(15, 60, 58, 0.08), 0 4px 14px rgba(15, 60, 58, 0.06);
+  --sombra-fuerte: 0 10px 30px rgba(15, 60, 58, 0.16);
+
+  --ancho-menu: 252px;
+  --espacio: 1rem;
+}
