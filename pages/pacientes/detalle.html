@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ficha del paciente — NEYDA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+  <link rel="stylesheet" href="/assets/css/variables.css" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <div class="estructura">
+    <aside class="menu-lateral" id="menu-lateral"></aside>
+    <div class="zona-principal">
+      <header class="barra-superior" id="barra-superior"></header>
+      <main class="contenido" id="contenido">
+        <div class="cabecera-pagina">
+          <div>
+            <h1 id="titulo-paciente">Ficha del paciente</h1>
+            <p id="subtitulo-paciente"></p>
+          </div>
+          <div class="acciones" id="acciones-paciente">
+            <a class="boton boton-secundario" href="/pages/pacientes/lista.html">← Volver a la lista</a>
+          </div>
+        </div>
+        <div id="mensaje" aria-live="polite"></div>
+        <div id="ficha"></div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/pages/pacientes-detalle.js"></script>
+</body>
+</html>
